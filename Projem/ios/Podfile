@@ -1,0 +1,47 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, '16.0' # Minimum iOS versiyonunu yükselttik. Bu hatayı çözecektir.
+prepare_react_native_project!
+
+# Eski use_frameworks! bloğunu kaldırıyoruz çünkü target içinde belirteceğiz.
+
+target 'Projem' do
+  # --- HATA ÇÖZÜMÜ İÇİN EKLENEN SATIRLAR ---
+  # Bu satırlar, kütüphaneleri statik olarak bağlamaya zorlar ve 
+  # Firebase ile React Native arasındaki modül çakışmalarını önler.
+  use_frameworks! :linkage => :static
+  use_modular_headers!
+  # -----------------------------------------
+
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+    
+    # Firebase'in statik kütüphanelerle düzgün çalışması için eklenen bölüm
+    installer.pods_project.targets.each do |target|
+      if target.name == "Yoga"
+        target.build_configurations.each do |config|
+          config.build_settings['HEADER_SEARCH_PATHS'] = "$(PODS_ROOT)/yoga"
+        end
+      end
+    end
+  end
+end
+

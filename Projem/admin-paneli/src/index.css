@@ -1,0 +1,449 @@
+/* src/index.css (TAM KOD) */
+:root {
+  --bg-primary: #1a202c;    /* Ana Koyu Arka Plan */
+  --bg-secondary: #2d3748; /* Kartlar, Sidebar */
+  --bg-tertiary: #4a5568;  /* Butonlar, Vurgular */
+  --text-primary: #e2e8f0;   /* Ana Beyaz Yazı */
+  --text-secondary: #a0aec0; /* İkincil Gri Yazı */
+  --border-color: #4a5568;  /* Kenarlık Rengi */
+  --color-blue: #3182ce;
+  --color-green: #38A169;
+  --color-red: #E53E3E;
+  --color-red-dark: #b91c1c;
+  --color-teal: #81E6D9;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+/* --- Genel Stiller --- */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+p { color: var(--text-secondary); line-height: 1.6; }
+a { color: var(--color-teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  border: none;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  transition: background-color 0.2s;
+}
+button:hover {
+  background-color: #5a6578;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 90%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+/* --- Yükleme & Giriş Stilleri --- */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 2rem;
+}
+.login-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.login-box {
+  background-color: var(--bg-secondary);
+  padding: 2.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.login-box button { width: 100%; }
+.login-error { color: var(--color-red); margin-top: 1rem; }
+
+/* --- Ana Panel Layout Stilleri --- */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-header {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+.sidebar-nav a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+.sidebar-nav a:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.sidebar-nav a.active {
+  background-color: var(--color-blue);
+  color: white;
+}
+.sidebar-footer button {
+  width: 100%;
+  background-color: var(--color-red);
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+}
+
+/* --- Dashboard (Ana Sayfa) Stilleri --- */
+.stat-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.stat-card {
+  background-color: var(--bg-secondary);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+.stat-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.stat-card-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin: 0.5rem 0 0 0;
+}
+
+/* --- Rapor Yönetimi Stilleri --- */
+.tabs {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.tabs button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  margin-right: 0.5rem;
+  border: none;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.tabs button.active {
+  color: var(--text-primary);
+  font-weight: bold;
+  border-bottom: 3px solid var(--color-blue);
+}
+.report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.report-item {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.report-header h3 {
+  margin: 0;
+  color: var(--color-teal);
+}
+.report-meta {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+.report-meta p { margin: 0.5rem 0; }
+.report-meta span { font-weight: bold; color: var(--text-primary); }
+.report-content {
+  font-style: italic;
+  font-size: 1.1rem;
+  background-color: var(--bg-primary);
+  padding: 1rem;
+  border-radius: 4px;
+}
+.report-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.report-actions button {
+  font-size: 0.9rem;
+}
+.action-approve { background-color: var(--color-red); }
+.action-ban { background-color: var(--color-red-dark); }
+.action-reject { background-color: var(--color-green); }
+
+/* --- Kullanıcı/İçerik Yönetimi Stilleri --- */
+.page-header {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.search-input {
+  width: 300px;
+  font-size: 1rem;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0;
+}
+/* src/index.css dosyanızda bu bölümü bulun */
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  table-layout: fixed; /* <-- YENİ EKLENDİ (Kolon genişliklerini sabitler) */
+}
+.user-table th, .user-table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  word-wrap: break-word; /* <-- YENİ EKLENDİ (Uzun kelimeleri/metinleri kırar) */
+}
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+.user-table th, .user-table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+.user-table th {
+  background-color: #374151; /* --bg-secondary-darker */
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.user-table td {
+  color: var(--text-primary);
+}
+.user-table tr:last-child td {
+  border-bottom: none;
+}
+.user-table .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.user-table .action-button {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.5rem;
+}
+.status-banned {
+  color: var(--color-red);
+  font-weight: bold;
+}
+.status-active {
+  color: var(--color-green);
+  font-weight: bold;
+}
+.pagination-controls {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* --- Modal Stilleri --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background-color: var(--bg-secondary);
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+.modal-header h2 {
+  margin: 0;
+}
+.modal-content button.close-button {
+  background: none;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  line-height: 1;
+}
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.modal-body label {
+  font-weight: bold;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.modal-body input[type="text"] {
+  width: 95%;
+}
+.modal-body p {
+  background-color: var(--bg-primary);
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  margin: 0;
+}
+.modal-footer {
+  margin-top: 1.5rem;
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+.modal-footer button.secondary {
+  background-color: var(--bg-tertiary);
+}
+.modal-footer button.primary {
+  background-color: var(--color-blue);
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end; /* Butonları sağa yasla */
+  gap: 1rem; /* Aralarında boşluk */
+  margin-top: 2rem; /* Mesajdan ayır */
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.confirm-button {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.confirm-button.secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.confirm-button.secondary:hover {
+  background-color: #5a6578;
+}
+
+.confirm-button.danger {
+  background-color: var(--color-red);
+  color: white;
+}
+.confirm-button.danger:hover {
+  background-color: var(--color-red-dark);
+}
+/* src/index.css dosyasının EN SONUNA ekleyin */
+
+.confirm-button.primary {
+  background-color: var(--color-blue);
+  color: white;
+}
+.confirm-button.primary:hover {
+  background-color: #2b6cb0; /* Mavi'nin koyusu */
+}
